@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quebra-Cabeça da Unidade e Diversidade</title>
+    <style>
+        /* ESTILOS CSS */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a2e; /* Fundo Escuro */
+            color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden; /* Evita scroll lateral em telas pequenas */
+        }
+
+        h1 {
+            color: #ffc107; /* Amarelo Vibrante */
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .instruction {
+            color: #00b894; /* Verde */
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        /* Container Principal do Quebra-Cabeça */
+        #puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(3, 120px); /* 3 colunas de 120px */
+            grid-template-rows: repeat(3, 120px);    /* 3 linhas de 120px */
+            gap: 5px;
+            width: 370px; /* 3*120px + 2*5px = 370px */
+            height: 370px;
+            border: 5px solid #6c5ce7; /* Borda Roxa */
+            background-color: #3c3c5c; /* Fundo escuro para os slots vazios */
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            position: relative; /* Para posicionar a imagem final */
+        }
+
+        /* Slots onde as peças serão soltas */
+        .puzzle-slot {
+            width: 120px;
+            height: 120px;
+            background-color: rgba(255, 255, 255, 0.1); /* Um pouco transparente */
+            border: 1px dashed rgba(255, 255, 255, 0.3); /* Borda tracejada */
+            box-sizing: border-box; /* Inclui padding/border no width/height */
+            display: flex; /* Para centralizar a peça se necessário */
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Peças que o usuário arrasta */
+        #pieces-to-drag {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 370px; /* Mesma largura do tabuleiro */
+            margin-top: 30px;
+            padding: 15px;
+            border: 1px dashed #ffc107;
+            border-radius: 10px;
+            min-height: 150px;
+            background-color: #272c42;
+            box-shadow: 0 4px 15px rgba(0
